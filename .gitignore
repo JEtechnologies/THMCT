@@ -40,6 +40,7 @@ next-env.d.ts
 .windsurf/
 .vscode/
 .idea/
+.impeccable/
 skills-lock.json
 
 # Vercel
