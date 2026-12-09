@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Te Houtaewa Māori Charitable Trust — Timeline of Growth and Impact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bush:      #1F3A2E;   /* deep native-bush green   */
+    --bush-2:    #365446;   /* lighter bush, for text on cream */
+    --kokowai:   #A8502F;   /* ochre red — kōkōwai       */
+    --whenua:    #EFE7D6;   /* warm sand / whenua cream  */
+    --whenua-2:  #E5DAC1;   /* slightly deeper sand      */
+    --pounamu:   #5C8A6E;   /* pounamu green accent      */
+    --harakeke:  #C99A3E;   /* harvest gold — horizon    */
+    --ink:       #26221C;   /* charcoal text             */
+    --line:      rgba(31,58,46,0.28);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--whenua);}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:64px 24px 100px;position:relative;}
+
+  /* ---------- Header ---------- */
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--kokowai);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--kokowai);display:inline-block;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-optical-sizing:auto;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.05;
+    margin:0 0 14px;
+    color:var(--bush);
+    letter-spacing:-0.01em;
+  }
+  .whakatauki{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:19px;
+    color:var(--bush-2);
+    margin:0 0 6px;
+  }
+  .whakatauki-en{
+    font-size:14px;
+    color:var(--ink);
+    opacity:0.62;
+    margin:0 0 56px;
+  }
+
+  /* ---------- Timeline structure ---------- */
+  .spine{
+    position:relative;
+  }
+  .spine::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--pounamu) 0%, var(--pounamu) 88%, var(--harakeke) 100%);
+    transform:translateX(-50%);
+    opacity:0.55;
+  }
+
+  .node{
+    position:relative;
+    width:100%;
+    display:flex;
+    margin-bottom:6px;
+  }
+  .node.left  { justify-content:flex-start; }
+  .node.right { justify-content:flex-end; }
+
+  .marker{
+    position:absolute;
+    left:50%;
+    top:6px;
+    transform:translate(-50%,0);
+    width:34px;height:34px;
+    z-index:2;
+  }
+  .marker svg{width:100%;height:100%;display:block;}
+
+  .card{
+    width:calc(50% - 46px);
+    background:#fbf8f0;
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px 22px 22px;
+    position:relative;
+    box-shadow:0 1px 2px rgba(31,58,46,0.04);
+  }
+  .node.left .card{margin-right:auto;}
+  .node.right .card{margin-left:auto;}
+
+  .date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    color:var(--kokowai);
+    margin-bottom:8px;
+    display:block;
+  }
+  .title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:18px;
+    color:var(--bush);
+    margin:0 0 6px;
+    line-height:1.25;
+  }
+  .desc{
+    font-size:14.5px;
+    line-height:1.5;
+    color:var(--ink);
+    opacity:0.82;
+    margin:0;
+  }
+
+  /* connector nub from card toward spine */
+  .node.left .card::after,
+  .node.right .card::after{
+    content:"";
+    position:absolute;
+    top:16px;
+    width:22px;height:1px;
+    background:var(--line);
+  }
+  .node.left .card::after{ right:-22px; }
+  .node.right .card::after{ left:-22px; }
+
+  /* Future vision node */
+  .node.future .card{
+    background:transparent;
+    border:1.5px dashed var(--harakeke);
+  }
+  .node.future .date{color:var(--harakeke);}
+  .node.future .title{color:#8a6a1f;}
+
+  /* ---------- Footer reflection ---------- */
+  .reflection{
+    margin-top:72px;
+    padding-top:40px;
+    border-top:1px solid var(--line);
+  }
+  .reflection h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--bush);
+    margin:0 0 14px;
+  }
+  .reflection p{
+    font-size:15px;
+    line-height:1.65;
+    color:var(--ink);
+    opacity:0.85;
+    max-width:640px;
+    margin:0 0 14px;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:720px){
+    .spine::before{ left:18px; }
+    .marker{ left:18px; width:28px;height:28px; }
+    .node.left, .node.right{ justify-content:flex-start; }
+    .card{ width:100%; margin-left:46px !important; margin-right:0 !important; }
+    .node.left .card::after, .node.right .card::after{
+      left:-22px; right:auto;
+    }
+    h1{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Hītori · History</div>
+  <h1>Te Houtaewa Māori Charitable Trust<br>Timeline of Growth and Impact</h1>
+  <p class="whakatauki">He waka eke noa</p>
+  <p class="whakatauki-en">We are all in this together</p>
+
+  <div class="spine" id="spine"></div>
+
+  <div class="reflection">
+    <h2>A path rooted in tikanga</h2>
+    <p>From the outset, Teresa Hart's vision has been grounded in whakapapa, collective healing, and reclaiming traditional knowledge systems through action — carving a path forward that others can walk, honouring those who came before and uplifting those yet to come.</p>
+    <p>THMCT isn't simply a service provider. It is a whare, a waka, and a sanctuary — a place where whānau are healthy, happy, and heard.</p>
+  </div>
+
+</div>
+
+<script>
+const events = [
+  {date:"March 1991", title:"90 Mile Beach Challenge begins", desc:"An annual event celebrating the legacy of Te Houtaewa, fostering physical wellbeing, cultural identity, and whānau connection."},
+  {date:"27 February 2003", title:"THMCT formally registered", desc:"Te Houtaewa Māori Charitable Trust formally registered as a Charitable Trust, named in honour of Te Houtaewa."},
+  {date:"2005", title:"Tihewa Mauri PHO established", desc:"Expanding THMCT's primary health capabilities across Te Hiku."},
+  {date:"2010 – 2012", title:"Ngāpuhi Nui Tonu mō Rongoā emerges", desc:"Foundations formalised through Paepae Matua and the Marae Model — wānanga, hui, and the Tikanga Document laid the groundwork for a tikanga-led model of care."},
+  {date:"December 2012", title:"Deed of Variation signed", desc:"Governance aligned with the Charities Commission."},
+  {date:"April 2018", title:"Teresa Hart appointed CEO", desc:"Teresa Hart appointed CEO of THMCT, carrying forward the clinical and cultural leadership built through Paepae Matua."},
+  {date:"2018 – 2020", title:"Rongoā services re-established", desc:"Mirimiri, karakia, and whitiwhiti kōrero return under a revitalised model of care."},
+  {date:"Oct 2020 – June 2021", title:"Far North Rongoā Māori Pilot", desc:"THMCT leads the Far North Rongoā Māori Pilot Project."},
+  {date:"17 March 2021", title:"Kaitaia Hospital launch", desc:"Pōwhiri and service launch at Kaitaia Hospital, in honour of Harold Wetere."},
+  {date:"August 2021", title:"Hospital-based Whare Rongoā pilot", desc:"Pilot begins in partnership with Te Whatu Ora."},
+  {date:"May 2022", title:"Telehealth & mobile outreach added", desc:"Planning begins for the Rongoā Māori Academy."},
+  {date:"2023", title:"Te Aka Whai Ora contract delivered", desc:"Over 400 sessions delivered across Te Hiku o Te Ika; hospital integration deepens with a full-year contract cycle successfully completed."},
+  {date:"2024", title:"Cable Bay Whare Rongoā opens", desc:"Cable Bay Whare Rongoā fully operational; Wednesday Wānanga launched. Over 85% of whānau report wellbeing gains."},
+  {date:"2025", title:"Trust Deed updated", desc:"Updated for compliance with the 2005 Charities Act; Rongoā Māori Academy planning advances alongside rangatahi and education partnerships."},
+];
+
+const future = {date:"By 2030", title:"Future Vision", desc:"Rongoā Māori integrated across Ngāpuhi Nui Tonu hospital sites, a national Rongoā Māori Academy established, a dedicated Rongoā pharmacy launched — realising the vision: Whānau are Healthy, Happy, and Heard."};
+
+const koru = `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="17" cy="17" r="16" fill="#fbf8f0" stroke="var(--pounamu)" stroke-width="1.5"/>
+  <path d="M17 24c-4 0-6.5-2.7-6.5-6.2 0-3 2.2-5 5-5 2.2 0 3.8 1.5 3.8 3.5 0 1.6-1.1 2.6-2.5 2.6-1.1 0-1.8-0.7-1.8-1.6" stroke="#1F3A2E" stroke-width="1.4" stroke-linecap="round"/>
+</svg>`;
+
+const koruGold = `<svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="17" cy="17" r="16" fill="#fbf8f0" stroke="var(--harakeke)" stroke-width="1.5"/>
+  <path d="M17 24c-4 0-6.5-2.7-6.5-6.2 0-3 2.2-5 5-5 2.2 0 3.8 1.5 3.8 3.5 0 1.6-1.1 2.6-2.5 2.6-1.1 0-1.8-0.7-1.8-1.6" stroke="#8a6a1f" stroke-width="1.4" stroke-linecap="round"/>
+</svg>`;
+
+const spine = document.getElementById('spine');
+
+function buildNode(ev, idx, isFuture){
+  const side = idx % 2 === 0 ? 'left' : 'right';
+  const node = document.createElement('div');
+  node.className = `node ${side}${isFuture ? ' future' : ''}`;
+  node.innerHTML = `
+    <div class="marker">${isFuture ? koruGold : koru}</div>
+    <div class="card">
+      <span class="date">${ev.date}</span>
+      <h3 class="title">${ev.title}</h3>
+      <p class="desc">${ev.desc}</p>
+    </div>
+  `;
+  return node;
+}
+
+events.forEach((ev, i) => spine.appendChild(buildNode(ev, i, false)));
+spine.appendChild(buildNode(future, events.length, true));
+</script>
+</body>
+</html>
