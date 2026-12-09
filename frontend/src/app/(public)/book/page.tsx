@@ -18,7 +18,7 @@ export default function BookPage() {
       <PageHero
         eyebrow="Kua tae mai koe"
         title="Book an appointment"
-        subtitle="Choose your whare, the care you need, and a time that suits. Prefer to talk? Call us — we're happy to book you in."
+        subtitle="Tell us your preferred whare, service and date — our team will contact you to confirm a time that works. Prefer to talk? Call us — we're happy to book you in."
         crumbs={[{ label: "Home", href: "/" }, { label: "Book Now" }]}
       />
 
@@ -40,15 +40,6 @@ export default function BookPage() {
               </a>
             </div>
 
-            <div className="card p-6">
-              <h2 className="font-bold">How we charge</h2>
-              <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-                <li><span className="font-semibold text-ink">ACC</span> — no cost to you.</li>
-                <li><span className="font-semibold text-ink">Kōhā</span> — give what you can.</li>
-                <li><span className="font-semibold text-ink">Private</span> — standard fee applies.</li>
-                <li><span className="font-semibold text-ink">EAP</span> — covered by your employer.</li>
-              </ul>
-            </div>
           </aside>
         </div>
       </section>
