@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { botCheck, getClientIp, rateLimit, sameOrigin, sanitizeHeader } from "@/lib/formSecurity";
 
 const schema = z.object({
   name: z.string().min(2, "Please tell us your name.").max(200),
@@ -7,23 +8,43 @@ const schema = z.object({
   phone: z.string().max(50).optional().or(z.literal("")),
   subject: z.string().max(200).optional().or(z.literal("")),
   message: z.string().min(5, "Please tell us how we can help.").max(4000),
+  _website: z.string().max(200).optional(),
+  _ts: z.coerce.number().optional(),
 });
 
 const DEST_EMAIL = "info@thmct.org.nz";
 
 /** Public contact enquiries — forwarded straight to the Trust's inbox via FormSubmit. */
 export async function POST(req: Request) {
-  try {
-    const data = schema.parse(await req.json());
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ ok: false, error: "Forbidden." }, { status: 403 });
+  }
+  const ip = getClientIp(req);
+  const rl = rateLimit(ip);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "You have sent too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
 
+  try {
+    const raw = await req.json();
+    const bot = botCheck(raw);
+    if (!bot.ok) {
+      return NextResponse.json({ ok: true });
+    }
+    const data = schema.parse(raw);
+
+    const safeSubject = data.subject ? sanitizeHeader(data.subject) : "General";
     const payload = {
-      _subject: `Website enquiry — ${data.subject || "General"}`,
+      _subject: `Website enquiry — ${safeSubject}`,
       _template: "table",
       _captcha: "false",
-      Name: data.name,
-      Email: data.email,
-      Phone: data.phone || "Not provided",
-      Subject: data.subject || "General enquiry",
+      Name: sanitizeHeader(data.name),
+      Email: sanitizeHeader(data.email),
+      Phone: data.phone ? sanitizeHeader(data.phone) : "Not provided",
+      Subject: data.subject ? safeSubject : "General enquiry",
       Message: data.message,
     };
 

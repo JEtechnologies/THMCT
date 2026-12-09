@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CheckCircle2, UserCheck } from "lucide-react";
 
 export type VolunteerDefaults = {
@@ -18,12 +18,14 @@ type State = { status: "idle" | "submitting" | "success" | "error"; msg?: string
 
 export function VolunteerForm({ defaults, signedInAs }: Props) {
   const [state, setState] = useState<State>({ status: "idle" });
+  const mountedAt = useRef<number>(Date.now());
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState({ status: "submitting" });
     const fd = new FormData(e.currentTarget);
-    const body = Object.fromEntries(fd.entries());
+    const body: Record<string, unknown> = Object.fromEntries(fd.entries());
+    body._ts = mountedAt.current;
     try {
       const res = await fetch("/api/volunteer", {
         method: "POST",
@@ -75,6 +77,15 @@ export function VolunteerForm({ defaults, signedInAs }: Props) {
       {state.status === "error" && (
         <p className="text-sm text-danger">{state.msg}</p>
       )}
+      {/* Honeypot — invisible to real users; bots fill it. */}
+      <input
+        type="text"
+        name="_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-10000px] h-0 w-0 opacity-0"
+      />
       <button
         type="submit"
         disabled={state.status === "submitting"}

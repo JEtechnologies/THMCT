@@ -1,23 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 
 export function ContactForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const mountedAt = useRef<number>(Date.now());
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
     setError(null);
     const fd = new FormData(e.currentTarget);
+    const payload: Record<string, unknown> = Object.fromEntries(fd.entries());
+    payload._ts = mountedAt.current;
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(fd.entries())),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Unable to send your message.");
@@ -79,6 +82,16 @@ export function ContactForm() {
           <AlertCircle size={17} className="mt-0.5 shrink-0" /> <span>{error}</span>
         </div>
       )}
+
+      {/* Honeypot — invisible to real users; bots fill it. */}
+      <input
+        type="text"
+        name="_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-10000px] h-0 w-0 opacity-0"
+      />
 
       <button type="submit" disabled={busy} className="btn btn-green w-full sm:w-auto disabled:opacity-60">
         {busy ? (<><Loader2 size={18} className="animate-spin" /> Sending…</>) : "Send message"}

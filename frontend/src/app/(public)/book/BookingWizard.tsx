@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 
 type Loc = { slug: string; name: string; address: string };
@@ -10,12 +10,16 @@ export function BookingWizard({ locations, services }: { locations: Loc[]; servi
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  // Captured once on first render — the server uses the delta to detect
+  // submissions that happen too fast to be human.
+  const mountedAt = useRef<number>(Date.now());
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true); setError(null);
     const fd = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(fd.entries());
+    const payload: Record<string, unknown> = Object.fromEntries(fd.entries());
+    payload._ts = mountedAt.current;
     try {
       const res = await fetch("/api/booking", {
         method: "POST",
@@ -62,6 +66,16 @@ export function BookingWizard({ locations, services }: { locations: Loc[]; servi
           <AlertCircle size={17} className="mt-0.5 shrink-0" /> <span>{error}</span>
         </div>
       )}
+
+      {/* Honeypot — hidden from real users; bots fill it and get dropped. */}
+      <input
+        type="text"
+        name="_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-10000px] h-0 w-0 opacity-0"
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name" name="fullName" required />

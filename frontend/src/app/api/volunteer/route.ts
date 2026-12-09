@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { botCheck, getClientIp, rateLimit, sameOrigin, sanitizeHeader } from "@/lib/formSecurity";
 
 const schema = z.object({
   fullName: z.string().min(2).max(200),
@@ -9,23 +10,43 @@ const schema = z.object({
   interests: z.string().max(2000).optional().or(z.literal("")),
   reason: z.string().max(2000).optional().or(z.literal("")),
   consent: z.union([z.literal("on"), z.literal("true"), z.boolean()]),
+  _website: z.string().max(200).optional(),
+  _ts: z.coerce.number().optional(),
 });
 
 const DEST_EMAIL = "info@thmct.org.nz";
 
 /** Public volunteer applications — forwarded straight to the Trust's inbox via FormSubmit. */
 export async function POST(req: Request) {
-  try {
-    const data = schema.parse(await req.json());
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ ok: false, error: "Forbidden." }, { status: 403 });
+  }
+  const ip = getClientIp(req);
+  const rl = rateLimit(ip);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "You have sent too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
 
+  try {
+    const raw = await req.json();
+    const bot = botCheck(raw);
+    if (!bot.ok) {
+      return NextResponse.json({ ok: true });
+    }
+    const data = schema.parse(raw);
+
+    const safeName = sanitizeHeader(data.fullName);
     const payload = {
-      _subject: `Volunteer application — ${data.fullName}`,
+      _subject: `Volunteer application — ${safeName}`,
       _template: "table",
       _captcha: "false",
-      "Full name": data.fullName,
-      Email: data.email,
-      Phone: data.phone || "Not provided",
-      Location: data.location || "Not provided",
+      "Full name": safeName,
+      Email: sanitizeHeader(data.email),
+      Phone: data.phone ? sanitizeHeader(data.phone) : "Not provided",
+      Location: data.location ? sanitizeHeader(data.location) : "Not provided",
       Interests: data.interests || "Not provided",
       Reason: data.reason || "Not provided",
     };
