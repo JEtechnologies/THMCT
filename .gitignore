@@ -47,3 +47,8 @@ skills-lock.json
 
 # Prisma generated
 src/generated/
+
+# Reference material, not source code (kept locally only)
+DOC/
+OUTPUT/
+partner logos/
