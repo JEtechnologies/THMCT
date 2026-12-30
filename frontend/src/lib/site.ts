@@ -385,14 +385,12 @@ export const missionVision = {
 /** Teresa Hart — leadership profile and pepeha. */
 export const leadership = {
   name: "Teresa Hart",
-  title: "Executive Chair & Cultural Lead",
-  role: "Projects and Programme Lead",
+  title: "Pou Whakahaere Matua | Chief Executive",
+  role: "Kaitiaki",
   qualifications:
-    "Diploma in Project / Business Management, Teaching, Development for Rongoā Māori, Tourism through Mātauranga.",
+    "Diploma in Project / Business Management, Teaching, Development for Rongoā, Tourism through Mātauranga.",
   intro: [
-    "Ko au te Kaiwhakahaere kei roto i te whare o Te Houtaewa Māori Charitable Trust.",
-    "He uri tēnei nō ngā iwi o Muriwhenua.",
-    "Kua noa nei te wā e noho ana ki te rohe o Ngāti Kahu, ki Whangaroa.",
+    "Ngāti Hine, Ngāpuhi Nui Tonu.",
   ],
   pepeha: [
     { label: "Ko", value: "Ngatoki-mata-whaorua te waka" },
@@ -697,10 +695,9 @@ export const timeline: Milestone[] = [
 ];
 
 export const board = [
-  { name: "Ngaire Teresa Hart", role: "Executive Chair (founder; CEO from April 2018)" },
-  { name: "Linda Sharon Pikari", role: "Trustee" },
-  { name: "Maraea Katherine Hart", role: "Trustee" },
-  { name: "Ngahine Lum", role: "Trustee" },
+  { name: "John Oxley", role: "Chair" },
+  { name: "Ngāhine (Hine) Lum", role: "Trustee" },
+  { name: "Tepora Kauwhata", role: "Trustee" },
 ];
 
 /**
@@ -730,36 +727,24 @@ export const wellbeingIndicators = [
 export const impactToDate = [
   { value: "8,653", label: "Total appointments delivered" },
   { value: "2,835", label: "Koha-based appointments for kuia & kaumātua" },
-  { value: "$1,081,625", label: "Total service value" },
-  { value: "$354,375", label: "Fees-free care for elders" },
   { value: "1,923", label: "Average appointments each year" },
-  { value: "3 + 1", label: "Whare o Rongoā (Northland) plus Tāmaki Makaurau" },
+  { value: "3 + 1", label: "Whare Rongoā (Northland) plus Tāmaki Makaurau Auckland" },
 ];
 
 /**
- * Cost-efficiency of the kaupapa — culturally grounded care that also saves the
- * health system money. Cliniko-verified.
+ * Cost-efficiency of the kaupapa.
  */
 export const valueMetrics = [
-  { value: "$125", label: "Cost per appointment" },
-  { value: "$750", label: "Cost per client each year (avg. 6 sessions)" },
-  { value: "$3,000–$7,000", label: "Cost of one hospital visit per elder" },
-  { value: "$1.50–$3", label: "Saved for every $1 invested" },
+  { value: "Whānau-centred", label: "Accessible care pathways" },
+  { value: "Koha", label: "Pay-what-you-can support" },
 ];
 
 /** Financial growth — from short-term survival to long-term sustainability. */
 export const financialGrowth = {
   note:
-    "With the support of funders like Grassroots Trust, THMCT has shifted from short-term survival to long-term sustainability — investing in people, systems and culturally safe care.",
-  income: [
-    { year: "2022", value: "$235,373" },
-    { year: "2023", value: "$299,272" },
-    { year: "2024", value: "$1,002,806" },
-  ],
-  highlights: [
-    { value: "$1M+", label: "Annual income — responsiveness to demand" },
-    { value: "880%", label: "Growth in net assets" },
-  ],
+    "THMCT has shifted from short-term survival to long-term sustainability — investing in people, systems and culturally safe care.",
+  income: [] as { year: string; value: string }[],
+  highlights: [] as { value: string; label: string }[],
 };
 
 export type CaseStudy = {

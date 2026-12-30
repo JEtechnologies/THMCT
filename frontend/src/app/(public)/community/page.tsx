@@ -9,7 +9,7 @@ const sections = [
   { href: "/community/impact", icon: <Sparkles />, name: "THMCT Community Impact", desc: "Kaupapa Hāpai Hapori — verified wellbeing metrics, indicators and outcomes." },
   { href: "/community/case-studies", icon: <FileText />, name: "Case Studies", desc: "Our impact in practice — three stories grounded in verified data." },
   { href: "/community/catalyst", icon: <Zap />, name: "Catalyst for Change", desc: "Kaiārahi mō te Panonitanga — driving recognition of rongoā Māori in healthcare." },
-  { href: "/community/sponsorships", icon: <Award />, name: "Visionary Sponsorships", desc: "Tautoko Matakite — hikoi, waka ama, rangatahi sport and more." },
+  { href: "/community/sponsorships", icon: <Award />, name: "Awhi tautoko", desc: "Tautoko Matakite — hīkoi, waka ama, rangatahi sport and more." },
 ];
 
 export default function CommunityHub() {
