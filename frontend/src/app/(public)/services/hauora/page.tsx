@@ -5,7 +5,7 @@ export const metadata = { title: "Hauora — Health & Wellbeing" };
 
 const keyServices = [
   { name: "Mirimiri", desc: "Culturally guided bodywork to release physical and emotional tension, restore balance and support spiritual and mental wellbeing." },
-  { name: "Romiromi", desc: "Deep tissue mirimiri that works through energetic blockages and long-held trauma, reconnecting body, wairua and whenua." },
+  { name: "Romiromi", desc: "Deep tissue mirimiri that supports physical release and reconnecting body, wairua and whenua." },
   { name: "Rongoā Rākau", desc: "Herbal remedies from native plants such as kawakawa, harakeke and koromiko to support healing and strengthen mauri." },
   { name: "Wairua Healing & Karakia", desc: "Spiritual practices to clear spaces, lift mamae, and realign individuals with their whakapapa, atua and inner calm." },
   { name: "Whānau Support & Outreach", desc: "Mobile and home-based services, care plans for kaumātua and pākeke, and support for those navigating illness, grief or recovery." },

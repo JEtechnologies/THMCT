@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight, HeartHandshake, GraduationCap, Compass, Leaf, Phone, MapPin, Handshake, Globe2 } from "lucide-react";
 import { org, pou, services, impactStats, timeline, contact, whakatauki, partners, positioning, reach } from "@/lib/site";
 import { PartnerLogo } from "@/components/site/PartnerLogo";
+import { ClosureBanner } from "@/components/site/ClosureBanner";
 import { HeroIllustration, TiltedIllustration } from "@/components/site/HeroIllustration";
 import { Reveal } from "@/components/site/Reveal";
 
@@ -21,6 +22,7 @@ const positioningIcons: Record<string, React.ReactNode> = {
 export default function HomePage() {
   return (
     <>
+      <ClosureBanner />
       {/* ---------------- HERO — clean, corporate ---------------- */}
       <section className="relative bg-white overflow-hidden">
         <div className="container-page relative py-16 md:py-24">
@@ -30,17 +32,21 @@ export default function HomePage() {
                 <Leaf size={16} /> {org.principle}
               </p>
               <h1 className="font-heading font-extrabold text-4xl md:text-5xl xl:text-6xl leading-[1.05] text-ink">
-                Strengthening lives through{" "}
-                <span className="text-kawakawa">care, wisdom, and culture</span>.
+                {org.mission}
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-ink-soft leading-relaxed">{org.heroBlurb}</p>
+              <p className="mt-4 text-xl md:text-2xl font-bold text-kawakawa">
+                {org.vision}
+              </p>
+              <p className="mt-3 max-w-xl text-lg text-ink-soft leading-relaxed">
+                {org.subline}
+              </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/book" className="btn btn-green">
-                  Book an Appointment <ArrowRight size={18} />
+                <Link href="/contact" className="btn btn-green">
+                  Start with a kōrero <ArrowRight size={18} />
                 </Link>
                 <Link href="/services" className="btn btn-outline">
-                  Explore Our Services
+                  Three interconnected pou
                 </Link>
               </div>
 
@@ -61,7 +67,7 @@ export default function HomePage() {
       <section className="bg-sand border-y border-line">
         <div className="container-page py-16 md:py-20">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-extrabold rule-gold">Our Three Pou</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold rule-gold">Three interconnected pou</h2>
             <p className="mt-5 text-ink-soft text-lg">
               Our Rongoā — healing — weaves together three pillars, sharing knowledge and cultural
               experience to create wellbeing of both body and mind.
@@ -87,7 +93,7 @@ export default function HomePage() {
         <div className="container-page py-16 md:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-4xl font-extrabold rule-gold">Rongoā Māori Services</h2>
+              <h2 className="text-3xl md:text-4xl font-extrabold rule-gold">Rongoā Services</h2>
               <p className="mt-5 text-ink-soft text-lg">
                 Traditional healing grounded in tikanga, delivered across Kaitaia, Cable Bay and
                 Whangārei.

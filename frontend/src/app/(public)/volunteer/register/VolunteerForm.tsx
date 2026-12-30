@@ -24,16 +24,30 @@ export function VolunteerForm({ defaults, signedInAs }: Props) {
     e.preventDefault();
     setState({ status: "submitting" });
     const fd = new FormData(e.currentTarget);
-    const body: Record<string, unknown> = Object.fromEntries(fd.entries());
-    body._ts = mountedAt.current;
+    const raw = Object.fromEntries(fd.entries()) as Record<string, string>;
+    if (raw._website) {
+      setState({ status: "success" });
+      return;
+    }
+    const payload = {
+      _subject: `Volunteer application — ${raw.fullName || "Applicant"}`,
+      _template: "table",
+      _captcha: "false",
+      "Full name": raw.fullName || "",
+      Email: raw.email || "",
+      Phone: raw.phone || "Not provided",
+      Location: raw.location || "Not provided",
+      Interests: raw.interests || "Not provided",
+      Reason: raw.reason || "Not provided",
+    };
     try {
-      const res = await fetch("/api/volunteer", {
+      const res = await fetch("https://formsubmit.co/ajax/info@thmct.org.nz", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      if (!res.ok) throw new Error(data.message || "Something went wrong");
       setState({ status: "success" });
       (e.currentTarget as HTMLFormElement).reset();
     } catch (err) {

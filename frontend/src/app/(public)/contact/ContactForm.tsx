@@ -14,16 +14,30 @@ export function ContactForm() {
     setBusy(true);
     setError(null);
     const fd = new FormData(e.currentTarget);
-    const payload: Record<string, unknown> = Object.fromEntries(fd.entries());
-    payload._ts = mountedAt.current;
+    const raw = Object.fromEntries(fd.entries()) as Record<string, string>;
+    if (raw._website) {
+      setSent(true);
+      setBusy(false);
+      return;
+    }
+    const payload = {
+      _subject: `Website enquiry — ${raw.subject || "General"}`,
+      _template: "table",
+      _captcha: "false",
+      Name: raw.name || "",
+      Email: raw.email || "",
+      Phone: raw.phone || "Not provided",
+      Subject: raw.subject || "General enquiry",
+      Message: raw.message || "",
+    };
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://formsubmit.co/ajax/info@thmct.org.nz", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Unable to send your message.");
+      if (!res.ok) throw new Error(data.message || "Unable to send your message.");
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to send your message.");

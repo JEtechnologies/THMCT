@@ -27,6 +27,7 @@ export function LanguageSwitcher({
   function choose(next: Locale) {
     // One year, site-wide.
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    window.dispatchEvent(new CustomEvent("thmct-locale-change", { detail: next }));
     setOpen(false);
     startTransition(() => router.refresh());
   }

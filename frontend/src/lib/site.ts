@@ -13,15 +13,19 @@ export const org = {
   name: "Te Houtaewa Māori Charitable Trust",
   shortName: "THMCT",
   altName: "THMCT & Associates",
+  mission: "Whānau Transformation through Rongoā",
+  vision: "Whānau are Happy, Healthy & Heard",
+  subline: "Connecting care, learning, culture and heritage",
   tagline:
-    "Strengthening lives through care, wisdom, and culture — rooted locally, reaching globally.",
+    "Whānau Transformation through Rongoā — Whānau are Happy, Healthy & Heard.",
   principle: "Kotahi — Unity in the Community",
+  kotahiLabel: "No door is the wrong door",
   identity: "Black & Gold — where Black anchors and Gold illuminates.",
   whakatauki: { mi: "He waka eke noa", en: "We are all in this together" },
   heroBlurb:
-    "Te Houtaewa Māori Charitable Trust empowers communities through holistic, culturally rooted services — enhancing wellbeing, preserving heritage, and strengthening kotahitanga.",
+    "Connecting care, learning, culture and heritage — empowering whānau through holistic, culturally rooted Rongoā services.",
   purpose:
-    "For the people, from the heart. We serve whānau and communities with a commitment to unity, restoration, and transformation through the three pou of Hauora, Mātauranga and Tāpoi.",
+    "For the people, from the heart. We serve whānau and communities with a commitment to unity, restoration, and transformation through the three interconnected pou of Hauora, Mātauranga and Tāpoi.",
 } as const;
 
 /**
@@ -33,22 +37,19 @@ export const org = {
  *   • `contactPage` — Version A, the contact-details file set. Used on /contact.
  */
 
-/** Version B — website footer set. */
+/** Official public contact details. */
 export const contact = {
-  generalEmail: "info@thmct.org.nz",
-  bookingsEmail: "bookings@thmct.co.nz",
-  phone: "022 155 4327",
-  phoneHref: "tel:+64221554327",
+  generalEmail: "kiaora@thmct.org.nz",
+  bookingsEmail: "bookings@thmct.org.nz",
+  phone: "0800 484 628",
+  phoneHref: "tel:0800484628",
 } as const;
 
-/** Version A — contact-details file set, shown on the Contact page. */
 export const contactPage = {
-  generalEmail: "info@thmct.org.nz",
+  generalEmail: "kiaora@thmct.org.nz",
   bookingsEmail: "bookings@thmct.org.nz",
-  phone: "0800 4 84628",
+  phone: "0800 484 628",
   phoneHref: "tel:0800484628",
-  altPhone: "09 220 2434",
-  altPhoneHref: "tel:+6492202434",
 } as const;
 
 export type Location = {
@@ -65,6 +66,8 @@ export type Location = {
   byAppointment?: boolean;
   /** Optional short note shown under the address (e.g. how to arrange care). */
   note?: string;
+  /** Operational status of the location. */
+  status?: "Established" | "Coming Soon";
 };
 
 /**
@@ -98,82 +101,56 @@ export const locations: Location[] = [
     address: "6 Powells Road, Cable Bay 0420",
     isClinic: false,
     region: "northland",
+    status: "Established",
   },
   {
     slug: "kaitaia",
-    name: "Kaitaia — Whare o Rongoā",
+    name: "Kaitaia — Whare Rongoā",
     address: "29 Redan Road, Kaitaia",
     suburb: "Kaitaia Hospital",
     isClinic: true,
     region: "northland",
-    hours: [
-      { day: "Monday – Thursday", time: "9:00 a.m. – 7:00 p.m." },
-      { day: "Friday", time: "1:00 – 5:00 p.m." },
-    ],
+    status: "Established",
+    hours: [{ day: "Monday – Friday", time: "9:00 a.m. – 5:00 p.m." }],
     afterHours: true,
+    note: "Outside these hours by appointment only.",
   },
   {
     slug: "whangarei",
-    name: "Whangārei — Whare o Rongoā",
-    address: "29 Norfolk Street, Whangārei",
-    suburb: "Regent",
+    name: "Whangārei — Whare Rongoā",
+    address: "125A Bank Street, Whangārei",
+    suburb: "Whangārei",
     isClinic: true,
     region: "northland",
-    hours: [{ day: "Tuesday – Thursday", time: "9:00 a.m. – 3:30 p.m." }],
+    status: "Established",
+    hours: [{ day: "Monday – Friday", time: "7:00 a.m. – 7:00 p.m." }],
+    byAppointment: true,
     afterHours: true,
+    note: "By appointment only.",
   },
   {
     slug: "cable-bay",
-    name: "Cable Bay Clinic",
+    name: "Cable Bay Practice",
     address: "6 Powells Road, Cable Bay",
     isClinic: true,
     region: "northland",
+    status: "Established",
     afterHours: true,
   },
   {
     slug: "auckland",
-    name: "Tāmaki Makaurau — Whare o Rongoā",
-    address: "South Auckland to Bombay (Ngā Pūhinui) — by appointment",
-    suburb: "Led from South Auckland",
+    name: "Tāmaki Makaurau Auckland — Whare Rongoā",
+    address: "Tāmaki Makaurau Auckland — by appointment",
     isClinic: true,
     region: "auckland",
+    status: "Established",
     byAppointment: true,
     afterHours: true,
-    note: "Our newest whare. Rongoā Māori is delivered across Tāmaki Makaurau by our South Auckland project lead, in partnership with local marae. Contact us to arrange care.",
+    note: "By appointment. Contact us to arrange care.",
   },
 ];
 
-/**
- * Version A locations — the contact-details file set, shown on the Contact page.
- * Differs from the footer set above in the Whangārei street number and the
- * Kaitaia clinic hours.
- */
-export const contactPageLocations: Location[] = [
-  {
-    slug: "main-office",
-    name: "Main Office",
-    address: "6 Powells Road, Cable Bay 0420",
-    isClinic: false,
-  },
-  {
-    slug: "kaitaia",
-    name: "Whare o Rongoā — Kaitaia",
-    address: "29 Redan Road, Kaitaia",
-    suburb: "Kaitaia Hospital",
-    isClinic: true,
-    hours: [{ day: "Monday – Thursday", time: "9:00 a.m. – 3:30 p.m." }],
-    afterHours: true,
-  },
-  {
-    slug: "whangarei",
-    name: "Whare o Rongoā — Whangārei",
-    address: "27 Norfolk Street, Whangārei",
-    suburb: "Regent",
-    isClinic: true,
-    hours: [{ day: "Tuesday – Thursday", time: "9:00 a.m. – 3:30 p.m." }],
-    afterHours: true,
-  },
-];
+export const contactPageLocations: Location[] = locations;
 
 /**
  * Geographic reach. THMCT began in Te Hiku o Te Ika and now serves whānau across
@@ -181,20 +158,20 @@ export const contactPageLocations: Location[] = [
  */
 export const reach = {
   statement:
-    "Present across Northland and Auckland — from Cape Reinga in the far north to Bombay (Ngā Pūhinui) in South Auckland.",
+    "From Cape Reinga in the far north to Bombay in Tāmaki Makaurau Auckland, for Ngāpuhi Nui Tonu.",
   short: "Cape Reinga to Bombay",
   regions: [
     {
       key: "northland",
       name: "Te Tai Tokerau — Northland",
       blurb:
-        "Our home. Three Whare o Rongoā and mobile outreach serve whānau from Cape Reinga across Te Hiku o Te Ika.",
+        "Our home. Our Whare Rongoā and mobile outreach serve whānau from Cape Reinga across Te Hiku o Te Ika.",
     },
     {
       key: "auckland",
-      name: "Tāmaki Makaurau — Auckland",
+      name: "Tāmaki Makaurau Auckland",
       blurb:
-        "Our growing reach. Rongoā Māori delivered across Auckland to Bombay (Ngā Pūhinui), led by our South Auckland project lead alongside local marae.",
+        "By appointment — serving whānau across Tāmaki Makaurau Auckland to Bombay.",
     },
   ],
 } as const;

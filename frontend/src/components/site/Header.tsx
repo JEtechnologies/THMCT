@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { buildNav } from "@/lib/nav";
-import { dict, tr, type Locale } from "@/lib/i18n";
+import { dict, tr, LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { cn } from "@/lib/cn";
 
@@ -13,10 +13,26 @@ import { cn } from "@/lib/cn";
  * Clean, corporate sticky header — always white background, navy content.
  * Gains a subtle shadow on scroll.
  */
-export function Header({ locale }: { locale: Locale }) {
+export function Header({ locale: initialLocale }: { locale: Locale }) {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const match = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith(`${LOCALE_COOKIE}=`));
+    const value = match ? decodeURIComponent(match.split("=")[1] ?? "") : undefined;
+    if (isLocale(value)) setLocale(value);
+
+    const onLocaleChange = (e: Event) => {
+      const next = (e as CustomEvent<Locale>).detail;
+      if (isLocale(next)) setLocale(next);
+    };
+    window.addEventListener("thmct-locale-change", onLocaleChange);
+    return () => window.removeEventListener("thmct-locale-change", onLocaleChange);
+  }, []);
 
   const nav = buildNav(locale);
   const s = (pair: Parameters<typeof tr>[0]) => tr(pair, locale);

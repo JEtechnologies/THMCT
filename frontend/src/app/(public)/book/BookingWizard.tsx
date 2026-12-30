@@ -18,16 +18,34 @@ export function BookingWizard({ locations, services }: { locations: Loc[]; servi
     e.preventDefault();
     setBusy(true); setError(null);
     const fd = new FormData(e.currentTarget);
-    const payload: Record<string, unknown> = Object.fromEntries(fd.entries());
-    payload._ts = mountedAt.current;
+    const raw = Object.fromEntries(fd.entries()) as Record<string, string>;
+    if (raw._website) {
+      setDone(true);
+      setBusy(false);
+      return;
+    }
+    const payload = {
+      _subject: `New appointment request — ${raw.fullName || "Enquiry"}`,
+      _template: "table",
+      _captcha: "false",
+      _cc: "info@thmct.org.nz",
+      "Full name": raw.fullName || "",
+      Email: raw.email || "",
+      Phone: raw.phone || "",
+      "Preferred date": raw.preferredDate || "Not specified",
+      "Whare / Location": raw.location || "",
+      Service: raw.service || "",
+      "Payment type": raw.bookingType || "",
+      Reason: raw.reason || "Not provided",
+    };
     try {
-      const res = await fetch("/api/booking", {
+      const res = await fetch("https://formsubmit.co/ajax/bookings@thmct.co.nz", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not send your booking request.");
+      if (!res.ok) throw new Error(data.message || "Could not send your booking request.");
       setDone(true);
       (e.currentTarget as HTMLFormElement).reset();
     } catch (err) {

@@ -35,9 +35,6 @@ export default function ContactPage() {
               <a href={contactPage.phoneHref} className="mt-2 block text-lg font-semibold text-kawakawa">
                 {contactPage.phone}
               </a>
-              <a href={contactPage.altPhoneHref} className="mt-1 block text-lg font-semibold text-kawakawa">
-                {contactPage.altPhone}
-              </a>
             </div>
 
             <div className="card p-6">
